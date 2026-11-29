@@ -6,7 +6,7 @@
     <title>Foresight Studio — Pre-Built BioPharma, MedTech &amp; Diagnostics Forecast Model Store</title>
     <meta name="description" content="Browse and purchase ready-to-use, institutional-grade BioPharma, Medical Device, Diagnostics, and rNPV Decision Analysis forecast models for Foresight Studio.">
     <link rel="icon" type="image/png" href="assets/FSFavicon.png">
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=15">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -81,8 +81,20 @@
             margin: 32px auto 80px;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
             gap: 22px;
+        }
+        @media (max-width: 640px) {
+            .store-hero {
+                padding: 96px 16px 32px;
+            }
+            .store-hero h1 {
+                font-size: 26px;
+            }
+            .store-search {
+                width: 100%;
+                font-size: 16px;
+            }
         }
         .store-card {
             background: #ffffff;
@@ -205,17 +217,19 @@
             <a href="/" class="logo-link">
                 <img src="assets/FSLogo.png" alt="Foresight Studio Logo" class="nav-logo" width="1982" height="296">
             </a>
-            <nav class="nav-menu">
+            <button type="button" class="nav-toggle-btn" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="const m=document.getElementById('main-nav-menu'); const open=m.classList.toggle('nav-menu-open'); this.setAttribute('aria-expanded', open?'true':'false'); this.querySelector('span').innerHTML=open?'&times;':'&#9776;';">
+                <span class="nav-toggle-icon">&#9776;</span>
+            </button>
+            <nav class="nav-menu" id="main-nav-menu">
+                <a href="/#about">About</a>
                 <a href="/#features">Features</a>
                 <a href="/#solutions">Solutions</a>
                 <a href="/preview.html">Live Model &amp; Dashboard</a>
                 <a href="/models" style="color: #2563eb; font-weight: 700;">Model Store</a>
                 <a href="/#pricing">Pricing</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/dashboard" class="nav-signin-btn">Sign In</a>
             </nav>
-            <div class="nav-actions">
-                <a href="/dashboard" class="btn btn-secondary">Account Portal</a>
-                <a href="/dashboard?mode=signup" class="btn btn-primary">Start Free Trial</a>
-            </div>
         </div>
     </header>
 

@@ -220,7 +220,7 @@
                 <a href="#about" onclick="closeMobileNav()">About</a>
                 <a href="#features" onclick="closeMobileNav()">Features</a>
                 <a href="#solutions" onclick="closeMobileNav()">Solutions</a>
-                <a href="/preview.html" data-attr="cta-nav-live-preview" onclick="closeMobileNav(); if(window.posthog)posthog.capture('clicked_cta', { location: 'nav', cta: 'live_model_preview' })">Live Model &amp; Dashboard</a>
+                <a href="/preview.html?v=2" data-attr="cta-nav-live-preview" onclick="closeMobileNav(); if(window.posthog)posthog.capture('clicked_cta', { location: 'nav', cta: 'live_model_preview' })">Live Model &amp; Dashboard</a>
                 <a href="/models" data-attr="cta-nav-model-store" onclick="closeMobileNav(); if(window.posthog)posthog.capture('clicked_cta', { location: 'nav', cta: 'model_store' })">Model Store</a>
                 <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
                 <a href="#faq" onclick="closeMobileNav()">FAQ</a>
@@ -261,11 +261,11 @@
                             <span class="dot dot-green"></span>
                         </div>
                         <div class="mockup-preview-tabs">
-                            <a href="/preview.html?tab=dashboard" class="mockup-tab-pill active" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'hero_mockup', cta: 'preview_tab_dashboard' })">📊 1. Executive Dashboard</a>
-                            <a href="/preview.html?tab=canvas" class="mockup-tab-pill" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'hero_mockup', cta: 'preview_tab_canvas' })">🕸️ 2. Visual Model Canvas</a>
+                            <a href="/preview.html?tab=dashboard&amp;v=2" class="mockup-tab-pill active" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'hero_mockup', cta: 'preview_tab_dashboard' })">📊 1. Executive Dashboard</a>
+                            <a href="/preview.html?tab=canvas&amp;v=2" class="mockup-tab-pill" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'hero_mockup', cta: 'preview_tab_canvas' })">🕸️ 2. Visual Model Canvas</a>
                         </div>
                     </div>
-                    <a href="/preview.html" class="mockup-body mockup-body-link" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'hero_mockup', cta: 'open_live_preview' })">
+                    <a href="/preview.html?v=2" class="mockup-body mockup-body-link" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'hero_mockup', cta: 'open_live_preview' })">
                         <img src="assets/fss_screen_shots.png" alt="Foresight Studio Visual Modeling, Monte Carlo Simulation &amp; Biopharma rNPV / DCF Dashboard" class="screenshot-img" width="1024" height="501" fetchpriority="high">
                         <div class="mockup-interactive-badge">
                             <span>▶ Click to Explore Live Market Model &amp; DCF Dashboard</span>
@@ -349,7 +349,7 @@
 
             <div class="features-proof-bar">
                 <span>Want to inspect a live biopharma market model and DCF dashboard right in your browser?</span>
-                <a href="/preview.html" class="features-proof-link" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'features_proof_bar', cta: 'open_live_preview' })">Explore Interactive Live Model &amp; Dashboard &rarr;</a>
+                <a href="/preview.html?v=2" class="features-proof-link" onclick="if(window.posthog)posthog.capture('clicked_cta', { location: 'features_proof_bar', cta: 'open_live_preview' })">Explore Interactive Live Model &amp; Dashboard &rarr;</a>
             </div>
         </div>
     </section>

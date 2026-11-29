@@ -1,8 +1,8 @@
-version: 1.3.62
+version: 1.3.63
 files:
-  - url: Foresight Studio Setup 1.3.62.exe
-    sha512: 5ScpE3otXs6/ZRsn8eWS5JjyurYdzwZAQ34N/8loqydj8gQ3ZakEVzKha51bYl090rbiZEEyeaiOqhy8sNWx/w==
-    size: 87364044
-path: Foresight Studio Setup 1.3.62.exe
-sha512: 5ScpE3otXs6/ZRsn8eWS5JjyurYdzwZAQ34N/8loqydj8gQ3ZakEVzKha51bYl090rbiZEEyeaiOqhy8sNWx/w==
-releaseDate: '2026-11-25T22:45:59.224Z'
+  - url: Foresight Studio Setup 1.3.63.exe
+    sha512: QHswlVR5QhcvXH8g48GzBT+ofcqYoxrcsFcpQYmjDiiowpiBG6Gu4/q4sFqzRTraaBP9mJQOpuBjmfeXyD41LQ==
+    size: 87365146
+path: Foresight Studio Setup 1.3.63.exe
+sha512: QHswlVR5QhcvXH8g48GzBT+ofcqYoxrcsFcpQYmjDiiowpiBG6Gu4/q4sFqzRTraaBP9mJQOpuBjmfeXyD41LQ==
+releaseDate: '2026-11-29T14:44:21.338Z'

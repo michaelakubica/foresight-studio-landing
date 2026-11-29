@@ -1,8 +1,8 @@
-version: 1.3.62
+version: 1.3.63
 files:
-  - url: Foresight Studio-1.3.62-arm64.dmg
-    sha512: JC6mxpAdWrDNNrRZXOFWmGe8cq6mXyUSMokBVARcXzT+8zFMEgwtz7f5yJxD+Gn8kIs3qpDqh+dSSGiAAvmrZQ==
-    size: 103977599
-path: Foresight Studio-1.3.62-arm64.dmg
-sha512: JC6mxpAdWrDNNrRZXOFWmGe8cq6mXyUSMokBVARcXzT+8zFMEgwtz7f5yJxD+Gn8kIs3qpDqh+dSSGiAAvmrZQ==
-releaseDate: '2026-11-25T22:47:54.652Z'
+  - url: Foresight Studio-1.3.63-arm64.dmg
+    sha512: cO6Li+qnGLVOOuWW1UZIND3Qf3lIv/V2ltc8Yn5CxwCDw6BvG5e3eK6qwO2LIoAOZtOnH50P3QwHhXJPBknrbQ==
+    size: 103979325
+path: Foresight Studio-1.3.63-arm64.dmg
+sha512: cO6Li+qnGLVOOuWW1UZIND3Qf3lIv/V2ltc8Yn5CxwCDw6BvG5e3eK6qwO2LIoAOZtOnH50P3QwHhXJPBknrbQ==
+releaseDate: '2026-11-29T14:46:26.657Z'

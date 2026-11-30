@@ -1,8 +1,8 @@
-version: 1.3.64
+version: 1.3.65
 files:
-  - url: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.64-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261130%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261130T220106Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=11786d46351f768047618b1857947c86fa14054a0026920a7cb1a76623fbcc7c
-    sha512: evHHYT3nJSPo4stS58ttbSgIXjaKPnmIQfsRssMiQtM9iITi+09A7BLVdX/3u5z4XJSjSKE2Jke+af7GoPnBPQ==
-    size: 104024498
-path: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.64-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261130%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261130T220106Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=11786d46351f768047618b1857947c86fa14054a0026920a7cb1a76623fbcc7c
-sha512: evHHYT3nJSPo4stS58ttbSgIXjaKPnmIQfsRssMiQtM9iITi+09A7BLVdX/3u5z4XJSjSKE2Jke+af7GoPnBPQ==
-releaseDate: '2026-11-30T22:01:05.765Z'
+  - url: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.65-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261130%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261130T225703Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=68380ffe9a358cabbfab0f18a45a35a658f04f369293ee81966d96b03eefcce9
+    sha512: OYKB5nm+5dS5AMeA5leae27TVeZsqLrupGAAnB5gSioUyVsynPwcwj9huwMDjhJNkeASAT6usgCfo7Po6CAjVQ==
+    size: 103982278
+path: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.65-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261130%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261130T225703Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=68380ffe9a358cabbfab0f18a45a35a658f04f369293ee81966d96b03eefcce9
+sha512: OYKB5nm+5dS5AMeA5leae27TVeZsqLrupGAAnB5gSioUyVsynPwcwj9huwMDjhJNkeASAT6usgCfo7Po6CAjVQ==
+releaseDate: '2026-11-30T22:56:46.703Z'

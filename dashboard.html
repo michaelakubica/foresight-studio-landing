@@ -652,8 +652,64 @@
                     </div>
                 </div>
 
+                <!-- Lab Creator Publishing & Stripe Connect Express Payouts Card -->
+                <div id="exchange-creator-card" style="display: none; margin-top: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px 16px; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 700; color: #0f172a;">🚀 Model Exchange Creator Studio (Strategic Analysis Lab)</div>
+                            <div style="font-size: 11.5px; color: #475569;">Publish Free or Paid Modules, Templates &amp; Decision Trees &middot; Earn <strong>70%</strong> on Individual &amp; Enterprise Org sales (7-day holdback)</div>
+                        </div>
+                        <span id="creator-trust-badge" style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #334155;">NEW CREATOR</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #ffffff; border: 1px solid #dcfce7; border-radius: 8px; padding: 10px 12px;">
+                        <div style="font-size: 12px; color: #334155;">
+                            <div><strong>Stripe Connect Express Payouts:</strong> <span id="creator-kyc-status" style="font-weight: 700; color: #b45309;">Checking...</span></div>
+                            <div id="creator-stats-line" style="font-size: 11px; color: #64748b; margin-top: 2px;">Approved listings: 0 (3+ approved with 0 strikes unlocks Verified fast-track)</div>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" id="creator-connect-btn" class="reseller-mini-btn" style="background: #0f172a; color: #fff; border-color: #0f172a;" onclick="startCreatorStripeConnect()">Connect Stripe Express</button>
+                            <button type="button" id="creator-payout-dash-btn" class="reseller-mini-btn" style="display: none; background: #059669; color: #fff; border-color: #059669;" onclick="openCreatorStripeDashboard()">Open Payout Dashboard &rarr;</button>
+                            <button type="button" class="reseller-mini-btn" onclick="loadExchangeCreatorStatus()">🔄 Refresh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise Organization Exchange Credits & Acquisition Requests Card -->
+                <div id="exchange-enterprise-card" style="display: none; margin-top: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 16px; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 700; color: #0f172a;">🏢 Enterprise Model Exchange Licensing (<span id="ent-org-name">Organization</span>)</div>
+                            <div id="ent-org-meta" style="font-size: 11.5px; color: #475569;">All-seat organization licenses &middot; Annual Exchange Credits (No Rollover)</div>
+                        </div>
+                        <button type="button" class="reseller-mini-btn" onclick="loadEnterpriseExchangeDashboard()">🔄 Refresh</button>
+                    </div>
+                    <div id="ent-requests-container" style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="font-size: 12px; color: #64748b;">No pending organization acquisition requests.</div>
+                    </div>
+                </div>
+
                 <!-- Admin-Only Reseller & Commission Management Panel -->
                 <div id="reseller-admin-card" class="reseller-admin-card">
+                    <!-- Model Exchange 4-Lane Admin Moderation Console -->
+                    <div id="exchange-moderation-section" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 2px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                            <div>
+                                <div style="font-size: 15px; font-weight: 700; color: #0f172a;">🛡️ Model Exchange Moderation Console (Admin / Reviewer)</div>
+                                <div style="font-size: 12px; color: #64748b;">4-lane review queue, audited Unlocked Review Sandbox, 4-point rubric guardrails, and Lane 4 IP payout freezes.</div>
+                            </div>
+                            <button type="button" class="reseller-mini-btn" onclick="loadExchangeModerationQueue()">🔄 Refresh Queue</button>
+                        </div>
+                        <div id="mod-lane-tabs" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <button type="button" class="reseller-mini-btn" data-mod-lane="" onclick="setModerationLane('', this)" style="background:#2563eb;color:#fff;border-color:#2563eb;">All Lanes</button>
+                            <button type="button" class="reseller-mini-btn" data-mod-lane="PAID_PRIORITY" onclick="setModerationLane('PAID_PRIORITY', this)">Lane 1: Paid Priority (&lt;48h)</button>
+                            <button type="button" class="reseller-mini-btn" data-mod-lane="NEW_PUBLISHER_FREE" onclick="setModerationLane('NEW_PUBLISHER_FREE', this)">Lane 2: New Free</button>
+                            <button type="button" class="reseller-mini-btn" data-mod-lane="SPOT_CHECK" onclick="setModerationLane('SPOT_CHECK', this)">Lane 3: Spot-Check</button>
+                            <button type="button" class="reseller-mini-btn" data-mod-lane="FLAGGED_ESCALATION" onclick="setModerationLane('FLAGGED_ESCALATION', this)" style="color:#dc2626;border-color:#fecaca;">Lane 4: IP / Flagged</button>
+                        </div>
+                        <div id="exchange-moderation-queue-list" style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="font-size: 12px; color: #64748b; padding: 12px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; text-align: center;">Loading moderation queue...</div>
+                        </div>
+                    </div>
                     <!-- Admin Storefront Publisher Section -->
                     <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 2px solid #e2e8f0;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
@@ -1369,7 +1425,14 @@
                         adminCard.style.display = 'block';
                         if (dashContainer) dashContainer.classList.add('admin-wide');
                         loadResellerReport();
+                        loadExchangeModerationQueue(session);
                     }
+                    // Load Lab Creator Studio & Enterprise Exchange status non-blockingly
+                    const licenseLower = String(data.licenseType || '').toLowerCase();
+                    if ((licenseLower.includes('lab') || licenseLower.includes('strategic') || data.isAdmin) && status === 'active') {
+                        loadExchangeCreatorStatus(session);
+                    }
+                    loadEnterpriseExchangeDashboard(session);
 
                     const oneClickBtn = document.getElementById('one-click-activate-btn');
                     const onboardingBox = document.getElementById('concierge-onboarding-box');
@@ -1994,6 +2057,320 @@
                 const blob = new Blob([data.previewHtml], { type: 'text/html;charset=utf-8' });
                 const blobUrl = URL.createObjectURL(blob);
                 window.open(blobUrl, '_blank');
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // Model Exchange: Creator Studio, Enterprise Admin & 4-Lane Moderation
+        // -----------------------------------------------------------------
+        let activeModerationLane = '';
+        let moderationQueueCache = [];
+        const moderationSandboxOpened = new Set();
+
+        async function callExchangeFn(fnName, payload = {}, sessionOverride = null) {
+            let session = sessionOverride;
+            if (!session) {
+                const s = await supabaseClient.auth.getSession();
+                session = s && s.data ? s.data.session : null;
+            }
+            if (!session || !session.access_token) throw new Error('Please sign in first.');
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/${fnName}`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${session.access_token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+            return data;
+        }
+
+        async function loadExchangeCreatorStatus(sessionOverride = null) {
+            const card = document.getElementById('exchange-creator-card');
+            if (!card) return;
+            try {
+                const data = await callExchangeFn('stripe-connect', { action: 'status' }, sessionOverride);
+                card.style.display = 'block';
+                const trustBadge = document.getElementById('creator-trust-badge');
+                const kycEl = document.getElementById('creator-kyc-status');
+                const statsEl = document.getElementById('creator-stats-line');
+                const connectBtn = document.getElementById('creator-connect-btn');
+                const payoutDashBtn = document.getElementById('creator-payout-dash-btn');
+
+                if (trustBadge) {
+                    const tier = data.trustTier || 'NEW';
+                    trustBadge.textContent = tier === 'VERIFIED' ? '✓ VERIFIED CREATOR' : `${tier} CREATOR`;
+                    trustBadge.style.background = tier === 'VERIFIED' ? '#dcfce7' : '#e2e8f0';
+                    trustBadge.style.color = tier === 'VERIFIED' ? '#166534' : '#334155';
+                }
+                const kyc = data.onboardingStatus || 'NOT_STARTED';
+                if (kycEl) {
+                    kycEl.textContent = kyc;
+                    kycEl.style.color = kyc === 'ACTIVE' ? '#059669' : (kyc === 'RESTRICTED' ? '#dc2626' : '#b45309');
+                }
+                if (statsEl) {
+                    statsEl.textContent = `Approved listings: ${data.approvedListingsCount || 0} (3+ approved with 0 strikes unlocks Verified fast-track)`;
+                }
+                if (connectBtn) {
+                    connectBtn.style.display = kyc === 'ACTIVE' ? 'none' : 'inline-block';
+                    connectBtn.textContent = kyc === 'PENDING' ? 'Resume Stripe Express Onboarding' : 'Connect Stripe Express';
+                }
+                if (payoutDashBtn) {
+                    payoutDashBtn.style.display = kyc === 'ACTIVE' ? 'inline-block' : 'none';
+                }
+            } catch (_) {
+                // Non-Lab user or offline — keep hidden cleanly
+            }
+        }
+
+        async function startCreatorStripeConnect() {
+            const btn = document.getElementById('creator-connect-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Opening Stripe Express...'; }
+            try {
+                const data = await callExchangeFn('stripe-connect', {
+                    action: 'create_account_link',
+                    returnUrl: window.location.origin + '/dashboard?connect=complete',
+                    refreshUrl: window.location.origin + '/dashboard?connect=refresh'
+                });
+                if (data.url) window.location.href = data.url;
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Connect Stripe Express'; }
+            }
+        }
+
+        async function openCreatorStripeDashboard() {
+            try {
+                const data = await callExchangeFn('stripe-connect', { action: 'dashboard_link' });
+                if (data.url) window.open(data.url, '_blank');
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function loadEnterpriseExchangeDashboard(sessionOverride = null) {
+            const card = document.getElementById('exchange-enterprise-card');
+            if (!card) return;
+            try {
+                const data = await callExchangeFn('enterprise-exchange', { action: 'status' }, sessionOverride);
+                card.style.display = 'block';
+                const nameEl = document.getElementById('ent-org-name');
+                const metaEl = document.getElementById('ent-org-meta');
+                const reqContainer = document.getElementById('ent-requests-container');
+                if (nameEl) nameEl.textContent = data.organizationName || 'Organization';
+                if (metaEl) {
+                    const balStr = data.orgRole === 'ADMIN' && data.creditBalanceCents !== null
+                        ? `Exchange Credits Balance: $${(data.creditBalanceCents / 100).toFixed(2)}`
+                        : `Role: ${data.orgRole || 'MEMBER'}`;
+                    const resetStr = data.creditsResetAt ? ` · Resets ${new Date(data.creditsResetAt).toLocaleDateString()} (No Rollover)` : '';
+                    metaEl.textContent = `${balStr} · Org Multiplier: ${data.orgLicenseMultiplier}x${resetStr}`;
+                }
+                if (reqContainer) {
+                    const reqs = Array.isArray(data.requests) ? data.requests : [];
+                    if (reqs.length === 0) {
+                        reqContainer.innerHTML = `<div style="font-size:12px;color:#64748b;">No organization acquisition requests yet. Active Org Licenses: ${(data.orgEntitlements || []).length}</div>`;
+                    } else {
+                        reqContainer.innerHTML = reqs.map(r => {
+                            const priceStr = `$${(Number(r.estimated_total_cents || 0) / 100).toFixed(2)}`;
+                            const actions = (data.orgRole === 'ADMIN' && r.status === 'PENDING') ? `
+                                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    <button type="button" class="reseller-mini-btn" style="background:#059669;color:#fff;border-color:#059669;" onclick="approveEnterpriseRequest('${r.listing_id}','${r.id}','acquire_with_credits')">Approve (Use ${priceStr} Credits)</button>
+                                    <button type="button" class="reseller-mini-btn" onclick="approveEnterpriseRequest('${r.listing_id}','${r.id}','acquire_by_invoice')">Pay by Invoice</button>
+                                    <button type="button" class="reseller-mini-btn" style="color:#dc2626;" onclick="declineEnterpriseRequest('${r.id}')">Decline</button>
+                                </div>
+                            ` : `<span style="font-size:11px;font-weight:700;color:${r.status === 'APPROVED' ? '#059669' : '#64748b'};">${r.status}</span>`;
+                            return `
+                                <div style="background:#fff;border:1px solid #dbeafe;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                                    <div>
+                                        <div style="font-size:12.5px;font-weight:700;color:#0f172a;">${(r.listing && r.listing.title) || r.listing_id} &middot; ${priceStr}</div>
+                                        <div style="font-size:11px;color:#64748b;">${r.justification_note || 'Requested for team use'}</div>
+                                    </div>
+                                    ${actions}
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+            } catch (_) {
+                // Non-Enterprise account — keep hidden cleanly
+            }
+        }
+
+        async function approveEnterpriseRequest(listingId, requestId, action) {
+            try {
+                const res = await callExchangeFn('enterprise-exchange', { action, listingId, requestId });
+                alert(res.message || 'Organization License unlocked across all seats!');
+                await loadEnterpriseExchangeDashboard();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function declineEnterpriseRequest(requestId) {
+            try {
+                await callExchangeFn('enterprise-exchange', { action: 'decline_request', requestId });
+                await loadEnterpriseExchangeDashboard();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        function setModerationLane(lane, btnEl) {
+            activeModerationLane = lane;
+            document.querySelectorAll('#mod-lane-tabs [data-mod-lane]').forEach(b => {
+                b.style.background = '#fff';
+                b.style.color = b.getAttribute('data-mod-lane') === 'FLAGGED_ESCALATION' ? '#dc2626' : '#334155';
+                b.style.borderColor = b.getAttribute('data-mod-lane') === 'FLAGGED_ESCALATION' ? '#fecaca' : '#cbd5e1';
+            });
+            if (btnEl) {
+                btnEl.style.background = '#2563eb';
+                btnEl.style.color = '#fff';
+                btnEl.style.borderColor = '#2563eb';
+            }
+            loadExchangeModerationQueue();
+        }
+
+        async function loadExchangeModerationQueue(sessionOverride = null) {
+            const listEl = document.getElementById('exchange-moderation-queue-list');
+            if (!listEl) return;
+            try {
+                const data = await callExchangeFn('exchange-moderation', {
+                    action: 'queue',
+                    lane: activeModerationLane || null
+                }, sessionOverride);
+                moderationQueueCache = Array.isArray(data.submissions) ? data.submissions : [];
+                renderExchangeModerationQueue();
+            } catch (err) {
+                listEl.innerHTML = `<div style="font-size:12px;color:#64748b;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;text-align:center;">Moderation queue unavailable: ${err.message}</div>`;
+            }
+        }
+
+        function renderExchangeModerationQueue() {
+            const listEl = document.getElementById('exchange-moderation-queue-list');
+            if (!listEl) return;
+            if (moderationQueueCache.length === 0) {
+                listEl.innerHTML = `<div style="font-size:12.5px;color:#059669;font-weight:600;padding:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;text-align:center;">✓ Queue clear — no pending submissions in this lane.</div>`;
+                return;
+            }
+            const quickTags = ['Missing Input Units', 'Black-Box Docs Thin', 'Sample Run Error', 'Trivial Graph', 'Potential Duplicate', 'Pricing Mismatch'];
+            listEl.innerHTML = moderationQueueCache.map(sub => {
+                const ver = sub.version || {};
+                const listing = ver.listing || {};
+                const creator = listing.creator || {};
+                const isBlackBox = listing.protection_mode === 'LOCKED_BLACK_BOX';
+                const sandboxDone = Boolean(sub.sandbox_inspected_at || moderationSandboxOpened.has(sub.id));
+                const simPct = Math.round(Number(sub.clone_similarity_score || 0) * 100);
+                const simAlert = simPct >= 75 || sub.submitter_purchased_match;
+                return `
+                    <div id="mod-card-${sub.id}" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:14px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #f1f5f9;padding-bottom:8px;margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:14px;font-weight:800;color:#0f172a;">${listing.title || 'Untitled'} v${ver.semver || '1.0.0'} <span style="font-size:10.5px;background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:999px;margin-left:6px;">${sub.lane}</span></div>
+                                <div style="font-size:11.5px;color:#475569;">By @${creator.handle || creator.display_name || 'creator'} (${creator.trust_tier || 'NEW'}) &middot; ${listing.artifact_type || 'MODULE'} &middot; ${listing.protection_mode || 'OPEN'} &middot; KYC: ${creator.onboarding_status || 'NOT_STARTED'}</div>
+                            </div>
+                            <div style="font-size:13.5px;font-weight:800;color:#059669;">${listing.pricing_type === 'PAID' ? '$' + (Number(listing.individual_price_cents || 0) / 100).toFixed(2) : 'Free'}</div>
+                        </div>
+                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <span style="color:#047857;font-weight:700;">[PASS] Preflight</span>
+                                <span style="color:${simAlert ? '#dc2626' : '#475569'};font-weight:700;">Similarity: ${simPct}%</span>
+                                ${sub.submitter_purchased_match ? '<span style="color:#dc2626;font-weight:800;">[ALERT] Submitter purchased matched listing!</span>' : ''}
+                                <span>Taint: ${Math.round(Number(sub.taint_match_ratio || 0) * 100)}%</span>
+                            </div>
+                            <div style="display:flex;gap:6px;">
+                                <button type="button" class="reseller-mini-btn" style="border-color:#2563eb;color:${sandboxDone ? '#047857' : '#1d4ed8'};background:${sandboxDone ? '#ecfdf5' : '#eff6ff'};" onclick="launchModerationSandbox('${sub.id}')">${sandboxDone ? '✓ Sandbox Inspected' : 'Launch Unlocked Sandbox'}${isBlackBox ? ' (Required)' : ''}</button>
+                                <button type="button" class="reseller-mini-btn" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;" onclick="freezeIpDispute('${listing.id}')">Freeze Payouts &amp; Delist</button>
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin-bottom:8px;">
+                            <label><input type="checkbox" class="mod-rubric-${sub.id}" data-key="runs_cleanly" onchange="updateModApproveState('${sub.id}', ${isBlackBox})"> 1. Runs Cleanly (0 errors/NaNs)</label>
+                            <label><input type="checkbox" class="mod-rubric-${sub.id}" data-key="utility" onchange="updateModApproveState('${sub.id}', ${isBlackBox})"> 2. Real Utility</label>
+                            <label><input type="checkbox" class="mod-rubric-${sub.id}" data-key="usability" onchange="updateModApproveState('${sub.id}', ${isBlackBox})"> 3. Usability &amp; Clarity</label>
+                            <label><input type="checkbox" class="mod-rubric-${sub.id}" data-key="originality" onchange="updateModApproveState('${sub.id}', ${isBlackBox})"> 4. Originality &amp; Hygiene</label>
+                        </div>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+                            ${quickTags.map(t => `<button type="button" class="reseller-mini-btn" style="font-size:10.5px;padding:3px 7px;" onclick="appendModRevisionTag('${sub.id}','${t}')">+ ${t}</button>`).join('')}
+                        </div>
+                        <textarea id="mod-notes-${sub.id}" rows="2" placeholder="Feedback to Creator..." style="width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;margin-bottom:8px;"></textarea>
+                        <div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;">
+                            <button type="button" class="reseller-mini-btn" style="color:#dc2626;border-color:#fecaca;" onclick="submitModerationDecision('${sub.id}','REJECTED')">Reject Permanently</button>
+                            <button type="button" class="reseller-mini-btn" style="color:#b45309;border-color:#fde68a;background:#fffbeb;" onclick="submitModerationDecision('${sub.id}','ACTION_REQUIRED')">Request Changes</button>
+                            <button type="button" id="mod-approve-btn-${sub.id}" disabled class="reseller-mini-btn" style="background:#cbd5e1;color:#fff;border-color:#cbd5e1;cursor:not-allowed;" onclick="submitModerationDecision('${sub.id}','APPROVED')">Approve Live</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function appendModRevisionTag(subId, tag) {
+            const el = document.getElementById(`mod-notes-${subId}`);
+            if (el) el.value = (el.value ? el.value + '\n' : '') + `[${tag}] `;
+        }
+
+        function updateModApproveState(subId, isBlackBox) {
+            const checks = Array.from(document.querySelectorAll(`.mod-rubric-${subId}`));
+            const allFour = checks.length === 4 && checks.every(c => c.checked);
+            const sub = moderationQueueCache.find(s => s.id === subId);
+            const sandboxOk = !isBlackBox || Boolean((sub && sub.sandbox_inspected_at) || moderationSandboxOpened.has(subId));
+            const btn = document.getElementById(`mod-approve-btn-${subId}`);
+            if (!btn) return;
+            const allowed = allFour && sandboxOk;
+            btn.disabled = !allowed;
+            btn.style.background = allowed ? '#059669' : '#cbd5e1';
+            btn.style.borderColor = allowed ? '#059669' : '#cbd5e1';
+            btn.style.cursor = allowed ? 'pointer' : 'not-allowed';
+        }
+
+        async function launchModerationSandbox(subId) {
+            try {
+                const data = await callExchangeFn('exchange-moderation', { action: 'launch_sandbox', reviewSubmissionId: subId });
+                moderationSandboxOpened.add(subId);
+                if (data.signedSourceUrl) window.open(data.signedSourceUrl, '_blank');
+                renderExchangeModerationQueue();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function submitModerationDecision(subId, outcome) {
+            const rubricScores = {};
+            document.querySelectorAll(`.mod-rubric-${subId}`).forEach(c => {
+                rubricScores[c.getAttribute('data-key')] = c.checked;
+            });
+            const notesEl = document.getElementById(`mod-notes-${subId}`);
+            const reviewerNotes = notesEl ? notesEl.value.trim() : '';
+            try {
+                await callExchangeFn('exchange-moderation', {
+                    action: 'decide',
+                    reviewSubmissionId: subId,
+                    outcome,
+                    rubricScores,
+                    reviewerNotes
+                });
+                alert(`Submission marked ${outcome}.`);
+                await loadExchangeModerationQueue();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function freezeIpDispute(listingId) {
+            const confirmBan = confirm('Freeze all HOLDING payouts and delist this listing immediately?\n\nClick OK to proceed.');
+            if (!confirmBan) return;
+            const permanentBan = confirm('Confirm IP theft and permanently ban the creator Stripe Connect KYC identity? (Cancel = freeze payouts & delist pending investigation)');
+            try {
+                const res = await callExchangeFn('exchange-moderation', {
+                    action: 'freeze_ip_dispute',
+                    listingId,
+                    confirmIpTheft: permanentBan
+                });
+                alert(`Listing delisted. Affected payouts: ${res.frozenTransfersCount || 0}. Creator banned: ${res.creatorBanned ? 'Yes' : 'No (frozen pending review)'}.`);
+                await loadExchangeModerationQueue();
             } catch (err) {
                 alert(err.message);
             }

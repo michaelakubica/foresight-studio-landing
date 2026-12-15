@@ -616,13 +616,17 @@
                         <div>✓ <strong>Commercial Redistribution Rights</strong></div>
                     </div>
                 </div>
-                <div style="min-width: 220px; text-align: center; background: #ffffff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 18px 20px;">
-                    <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6d28d9; margin-bottom: 4px;">Add to Any Plan</div>
+                <div style="min-width: 240px; text-align: center; background: #ffffff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 16px 18px;">
+                    <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6d28d9; margin-bottom: 8px;">Add to Any Plan</div>
+                    <div style="display: inline-flex; background: #f3e8ff; border-radius: 7px; padding: 3px; gap: 3px; margin-bottom: 10px;">
+                        <button type="button" id="toolbox-toggle-monthly" onclick="setLandingBillingInterval('monthly')" style="padding: 4px 10px; border: none; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: #7c3aed; color: #ffffff;">Monthly</button>
+                        <button type="button" id="toolbox-toggle-annual" onclick="setLandingBillingInterval('annual')" style="padding: 4px 10px; border: none; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: transparent; color: #5b21b6;">Annual (-2 mos)</button>
+                    </div>
                     <div style="display: flex; align-items: baseline; justify-content: center; gap: 3px;">
                         <span id="price-amount-toolbox" style="font-size: 32px; font-weight: 900; color: #4c1d95;">+$149</span>
                         <span id="price-period-toolbox" style="font-size: 13px; color: #64748b; font-weight: 600;">/ month</span>
                     </div>
-                    <div id="price-sub-toolbox" style="font-size: 11.5px; color: #64748b; margin: 2px 0 14px 0;">Billed monthly · Not included in trial</div>
+                    <div id="price-sub-toolbox" style="font-size: 11.5px; color: #64748b; margin: 2px 0 14px 0;">Or +$1,490/yr (2 mos free) · Not in trial</div>
                     <button type="button" onclick="openTierCheckout('toolbox')" style="width: 100%; padding: 11px 16px; border: none; border-radius: 8px; background: #7c3aed; color: #ffffff; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);">Add Consultant Toolbox &rarr;</button>
                 </div>
             </div>
@@ -860,7 +864,7 @@
             },
             toolbox: {
                 name: 'Consultant Toolbox',
-                monthly: { amount: '+$149',   period: '/ month', sub: 'Billed monthly · Not included in trial', numeric: 149, url: 'https://buy.stripe.com/cNieV69tkafFacp4TV8g008' },
+                monthly: { amount: '+$149',   period: '/ month', sub: 'Or +$1,490/yr (2 mos free) · Not in trial', numeric: 149, url: 'https://buy.stripe.com/cNieV69tkafFacp4TV8g008' },
                 annual:  { amount: '+$1,490', period: '/ year',  sub: '$124.17/mo · Save 2 months · Not in trial', numeric: 1490, url: 'https://buy.stripe.com/eVqdR234W2Ndbgteuv8g009' }
             }
         };
@@ -877,6 +881,16 @@
             if (btnA) {
                 btnA.style.background = landingBillingInterval === 'annual' ? '#0f172a' : 'transparent';
                 btnA.style.color = landingBillingInterval === 'annual' ? '#ffffff' : '#334155';
+            }
+            const tbM = document.getElementById('toolbox-toggle-monthly');
+            const tbA = document.getElementById('toolbox-toggle-annual');
+            if (tbM) {
+                tbM.style.background = landingBillingInterval === 'monthly' ? '#7c3aed' : 'transparent';
+                tbM.style.color = landingBillingInterval === 'monthly' ? '#ffffff' : '#5b21b6';
+            }
+            if (tbA) {
+                tbA.style.background = landingBillingInterval === 'annual' ? '#7c3aed' : 'transparent';
+                tbA.style.color = landingBillingInterval === 'annual' ? '#ffffff' : '#5b21b6';
             }
             Object.keys(LANDING_PRICING_CONFIG).forEach(key => {
                 const cfg = LANDING_PRICING_CONFIG[key][landingBillingInterval];

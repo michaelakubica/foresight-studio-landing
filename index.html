@@ -442,6 +442,19 @@
                 <p>Choose the plan built for your role—or schedule a 30-minute model walkthrough session for multi-seat team licensing, annual invoicing, or spreadsheet migration.</p>
             </div>
 
+            <!-- Monthly / Annual Billing Toggle -->
+            <div style="display: flex; justify-content: center; margin: 0 0 22px 0;">
+                <div role="group" aria-label="Billing Interval" style="display: inline-flex; align-items: center; background: #e2e8f0; border-radius: 10px; padding: 4px; gap: 4px;">
+                    <button type="button" id="pricing-toggle-monthly" onclick="setLandingBillingInterval('monthly')" style="padding: 8px 18px; border: none; border-radius: 7px; font-size: 13.5px; font-weight: 700; cursor: pointer; background: #0f172a; color: #ffffff; transition: all 0.15s ease;">
+                        Monthly
+                    </button>
+                    <button type="button" id="pricing-toggle-annual" onclick="setLandingBillingInterval('annual')" style="padding: 8px 18px; border: none; border-radius: 7px; font-size: 13.5px; font-weight: 700; cursor: pointer; background: transparent; color: #334155; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;">
+                        <span>Annual</span>
+                        <span style="background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;">Save 2 Months</span>
+                    </button>
+                </div>
+            </div>
+
             <div class="pricing-scroll-hint" aria-hidden="true">&larr; Swipe table horizontally to compare all 3 plans &rarr;</div>
             <div class="pricing-table-wrapper">
                 <table class="pricing-comparison-table">
@@ -457,10 +470,11 @@
                                 <div class="pricing-tier-tagline">Life Sciences Financial Modeling</div>
                                 <div class="pricing-best-for"><strong>Best for:</strong> Solo Analysts &amp; Consultants building clear, auditable commercial forecasts</div>
                                 <div class="pricing-price-block">
-                                    <span class="pricing-amount">$79.99</span>
-                                    <span class="pricing-period">/ month</span>
+                                    <span class="pricing-amount" id="price-amount-analyst">$79.99</span>
+                                    <span class="pricing-period" id="price-period-analyst">/ month</span>
                                 </div>
-                                <button type="button" class="btn btn-pricing-secondary" onclick="openStripeCheckout('https://buy.stripe.com/eVqaEQ8pgafFfwJ8678g005', 'Analyst', 79.99)">Subscribe</button>
+                                <div id="price-sub-analyst" style="font-size: 11.5px; color: #64748b; min-height: 16px; margin: -6px 0 10px 0;">Billed monthly</div>
+                                <button type="button" class="btn btn-pricing-secondary" onclick="openTierCheckout('analyst')">Subscribe</button>
                             </th>
                             <!-- 2. Pro Column (Most Popular) -->
                             <th class="pricing-tier-col-header pricing-col-popular">
@@ -469,10 +483,11 @@
                                 <div class="pricing-tier-tagline">Risk Ranges &amp; Scenario Simulation</div>
                                 <div class="pricing-best-for"><strong>Best for:</strong> Commercial &amp; Market Access teams running full upside/downside risk analyses</div>
                                 <div class="pricing-price-block">
-                                    <span class="pricing-amount">$99.99</span>
-                                    <span class="pricing-period">/ month</span>
+                                    <span class="pricing-amount" id="price-amount-pro">$99.99</span>
+                                    <span class="pricing-period" id="price-period-pro">/ month</span>
                                 </div>
-                                <button type="button" class="btn btn-pricing-primary" onclick="openStripeCheckout('https://buy.stripe.com/7sY9AMaxo4VlfwJ9ab8g006', 'Pro', 99.99)">Subscribe</button>
+                                <div id="price-sub-pro" style="font-size: 11.5px; color: #475569; min-height: 16px; margin: -6px 0 10px 0;">Billed monthly</div>
+                                <button type="button" class="btn btn-pricing-primary" onclick="openTierCheckout('pro')">Subscribe</button>
                             </th>
                             <!-- 3. Strategic Analysis Lab Column -->
                             <th class="pricing-tier-col-header pricing-col-lab">
@@ -481,10 +496,11 @@
                                 <div class="pricing-tier-tagline">Clinical Decision Science &amp; Deal Valuation</div>
                                 <div class="pricing-best-for"><strong>Best for:</strong> Business Development &amp; Licensing, Portfolio Strategy, New Product Planning &amp; Chief Financial Officer teams valuing stage-gated assets</div>
                                 <div class="pricing-price-block">
-                                    <span class="pricing-amount">$299.99</span>
-                                    <span class="pricing-period">/ month</span>
+                                    <span class="pricing-amount" id="price-amount-lab">$299.99</span>
+                                    <span class="pricing-period" id="price-period-lab">/ month</span>
                                 </div>
-                                <button type="button" class="btn btn-pricing-lab" onclick="openStripeCheckout('https://buy.stripe.com/14A9AM7lc4Vl98l3PR8g007', 'Strategic Analysis Lab', 299.99)">Subscribe</button>
+                                <div id="price-sub-lab" style="font-size: 11.5px; color: #64748b; min-height: 16px; margin: -6px 0 10px 0;">Billed monthly</div>
+                                <button type="button" class="btn btn-pricing-lab" onclick="openTierCheckout('lab')">Subscribe</button>
                             </th>
                         </tr>
                     </thead>
@@ -580,6 +596,35 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Consultant Toolbox Stackable Add-On Card -->
+            <div style="margin: 26px 0 22px 0; background: linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%); border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; box-shadow: 0 6px 20px rgba(109, 40, 217, 0.08);">
+                <div style="flex: 1; min-width: 280px;">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <span style="background: #7c3aed; color: #ffffff; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px;">Consulting Firm Add-On</span>
+                        <span style="font-size: 12px; font-weight: 600; color: #6d28d9;">Stackable with Analyst, Pro, or Strategic Analysis Lab</span>
+                    </div>
+                    <h3 style="margin: 0 0 8px 0; font-size: 21px; font-weight: 800; color: #1e1b4b;">💼 Consultant Toolbox — Zero-License Client Deliverables</h3>
+                    <p style="margin: 0 0 12px 0; font-size: 14px; color: #475569; line-height: 1.55;">Deliver permanent, locked-structure interactive models directly to your consulting clients with zero client software installation or viewer seats required. Deliverables work offline forever.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 18px; font-size: 13px; color: #334155;">
+                        <div>✓ <strong>Unlimited Free Client Viewers</strong> (never expire)</div>
+                        <div>✓ <strong>Firm Co-Branding</strong> (logo, client header &amp; confidentiality footer)</div>
+                        <div>✓ <strong>Read-Only Canvas Toggle</strong> (transparent formula audit)</div>
+                        <div>✓ <strong>Client Scenario Sharing</strong> (.scenarios.json &amp; save copy)</div>
+                        <div>✓ <strong>Email-Safe Compressed .zip</strong> (~75% smaller)</div>
+                        <div>✓ <strong>Commercial Redistribution Rights</strong></div>
+                    </div>
+                </div>
+                <div style="min-width: 220px; text-align: center; background: #ffffff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 18px 20px;">
+                    <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6d28d9; margin-bottom: 4px;">Add to Any Plan</div>
+                    <div style="display: flex; align-items: baseline; justify-content: center; gap: 3px;">
+                        <span id="price-amount-toolbox" style="font-size: 32px; font-weight: 900; color: #4c1d95;">+$149</span>
+                        <span id="price-period-toolbox" style="font-size: 13px; color: #64748b; font-weight: 600;">/ month</span>
+                    </div>
+                    <div id="price-sub-toolbox" style="font-size: 11.5px; color: #64748b; margin: 2px 0 14px 0;">Billed monthly · Not included in trial</div>
+                    <button type="button" onclick="openTierCheckout('toolbox')" style="width: 100%; padding: 11px 16px; border: none; border-radius: 8px; background: #7c3aed; color: #ffffff; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);">Add Consultant Toolbox &rarr;</button>
+                </div>
             </div>
 
             <div class="pricing-trial-banner">
@@ -795,6 +840,60 @@
             } catch (_) {
                 return null;
             }
+        }
+
+        const LANDING_PRICING_CONFIG = {
+            analyst: {
+                name: 'Analyst',
+                monthly: { amount: '$79.99', period: '/ month', sub: 'Billed monthly', numeric: 79.99, url: 'https://buy.stripe.com/eVqaEQ8pgafFfwJ8678g005' },
+                annual:  { amount: '$799',   period: '/ year',  sub: '$66.58/mo · 2 months free', numeric: 799, url: 'https://buy.stripe.com/7sYaEQdJA4Vl2JX0DF8g00b' }
+            },
+            pro: {
+                name: 'Pro',
+                monthly: { amount: '$99.99', period: '/ month', sub: 'Billed monthly', numeric: 99.99, url: 'https://buy.stripe.com/7sY9AMaxo4VlfwJ9ab8g006' },
+                annual:  { amount: '$999',   period: '/ year',  sub: '$83.25/mo · 2 months free', numeric: 999, url: 'https://buy.stripe.com/6oU4gs0WOevV0BP3PR8g00c' }
+            },
+            lab: {
+                name: 'Strategic Analysis Lab',
+                monthly: { amount: '$299.99', period: '/ month', sub: 'Billed monthly', numeric: 299.99, url: 'https://buy.stripe.com/14A9AM7lc4Vl98l3PR8g007' },
+                annual:  { amount: '$2,999',  period: '/ year',  sub: '$249.92/mo · 2 months free', numeric: 2999, url: 'https://buy.stripe.com/14A7sE9tk1J9bgt0DF8g00a' }
+            },
+            toolbox: {
+                name: 'Consultant Toolbox',
+                monthly: { amount: '+$149',   period: '/ month', sub: 'Billed monthly · Not included in trial', numeric: 149, url: 'https://buy.stripe.com/cNieV69tkafFacp4TV8g008' },
+                annual:  { amount: '+$1,490', period: '/ year',  sub: '$124.17/mo · Save 2 months · Not in trial', numeric: 1490, url: 'https://buy.stripe.com/eVqdR234W2Ndbgteuv8g009' }
+            }
+        };
+        let landingBillingInterval = 'monthly';
+
+        function setLandingBillingInterval(interval) {
+            landingBillingInterval = (interval === 'annual') ? 'annual' : 'monthly';
+            const btnM = document.getElementById('pricing-toggle-monthly');
+            const btnA = document.getElementById('pricing-toggle-annual');
+            if (btnM) {
+                btnM.style.background = landingBillingInterval === 'monthly' ? '#0f172a' : 'transparent';
+                btnM.style.color = landingBillingInterval === 'monthly' ? '#ffffff' : '#334155';
+            }
+            if (btnA) {
+                btnA.style.background = landingBillingInterval === 'annual' ? '#0f172a' : 'transparent';
+                btnA.style.color = landingBillingInterval === 'annual' ? '#ffffff' : '#334155';
+            }
+            Object.keys(LANDING_PRICING_CONFIG).forEach(key => {
+                const cfg = LANDING_PRICING_CONFIG[key][landingBillingInterval];
+                const amtEl = document.getElementById(`price-amount-${key}`);
+                const perEl = document.getElementById(`price-period-${key}`);
+                const subEl = document.getElementById(`price-sub-${key}`);
+                if (amtEl) amtEl.textContent = cfg.amount;
+                if (perEl) perEl.textContent = cfg.period;
+                if (subEl) subEl.textContent = cfg.sub;
+            });
+        }
+
+        function openTierCheckout(planKey) {
+            const entry = LANDING_PRICING_CONFIG[planKey];
+            if (!entry) return;
+            const cfg = entry[landingBillingInterval] || entry.monthly;
+            openStripeCheckout(cfg.url, `${entry.name} (${landingBillingInterval})`, cfg.numeric);
         }
 
         function openStripeCheckout(baseUrl, tier, price) {

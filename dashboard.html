@@ -591,19 +591,38 @@
                         </button>
                     </div>
                     <div id="trial-subscribe-options" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
-                        <div style="font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 8px;">Ready to subscribe? Choose a plan:</div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                            <div style="font-size: 12px; font-weight: 600; color: #374151;">Ready to subscribe? Choose a plan:</div>
+                            <div style="display: inline-flex; background: #e2e8f0; border-radius: 6px; padding: 2px; gap: 2px;">
+                                <button type="button" id="dash-bill-monthly" onclick="setDashboardBillingInterval('monthly')" style="padding: 3px 9px; border: none; border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; background: #0f172a; color: #fff;">Monthly</button>
+                                <button type="button" id="dash-bill-annual" onclick="setDashboardBillingInterval('annual')" style="padding: 3px 9px; border: none; border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; background: transparent; color: #475569;">Annual <span style="color: #15803d;">(-2 mos)</span></button>
+                            </div>
+                        </div>
                         <div style="display: flex; flex-direction: column; gap: 6px;">
-                            <a id="subscribe-analyst-link" data-base-href="https://buy.stripe.com/eVqaEQ8pgafFfwJ8678g005" href="https://buy.stripe.com/eVqaEQ8pgafFfwJ8678g005" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 600;">
+                            <a id="subscribe-analyst-link" data-base-href="https://buy.stripe.com/eVqaEQ8pgafFfwJ8678g005" data-annual-href="https://buy.stripe.com/7sYaEQdJA4Vl2JX0DF8g00b" href="https://buy.stripe.com/eVqaEQ8pgafFfwJ8678g005" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 600;">
                                 <span>Analyst Plan</span>
-                                <span style="color: #0284c7;">$79.99 / mo &rarr;</span>
+                                <span id="dash-price-analyst" style="color: #0284c7;">$79.99 / mo &rarr;</span>
                             </a>
-                            <a id="subscribe-pro-link" data-base-href="https://buy.stripe.com/7sY9AMaxo4VlfwJ9ab8g006" href="https://buy.stripe.com/7sY9AMaxo4VlfwJ9ab8g006" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #eff6ff; border: 1px solid #2563eb; border-radius: 6px; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 600;">
+                            <a id="subscribe-pro-link" data-base-href="https://buy.stripe.com/7sY9AMaxo4VlfwJ9ab8g006" data-annual-href="https://buy.stripe.com/6oU4gs0WOevV0BP3PR8g00c" href="https://buy.stripe.com/7sY9AMaxo4VlfwJ9ab8g006" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #eff6ff; border: 1px solid #2563eb; border-radius: 6px; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 600;">
                                 <span>Pro Plan <span style="background: #2563eb; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 8px; margin-left: 4px;">Popular</span></span>
-                                <span style="color: #2563eb;">$99.99 / mo &rarr;</span>
+                                <span id="dash-price-pro" style="color: #2563eb;">$99.99 / mo &rarr;</span>
                             </a>
-                            <a id="subscribe-lab-link" data-base-href="https://buy.stripe.com/14A9AM7lc4Vl98l3PR8g007" href="https://buy.stripe.com/14A9AM7lc4Vl98l3PR8g007" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 6px; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 600;">
+                            <a id="subscribe-lab-link" data-base-href="https://buy.stripe.com/14A9AM7lc4Vl98l3PR8g007" data-annual-href="https://buy.stripe.com/14A7sE9tk1J9bgt0DF8g00a" href="https://buy.stripe.com/14A9AM7lc4Vl98l3PR8g007" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 6px; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 600;">
                                 <span>Strategic Analysis Lab</span>
-                                <span style="color: #059669;">$299.99 / mo &rarr;</span>
+                                <span id="dash-price-lab" style="color: #059669;">$299.99 / mo &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Consultant Toolbox Stackable Add-On -->
+                    <div id="consultant-toolbox-addon-box" style="margin-top: 14px; padding: 12px 14px; background: #faf5ff; border: 1px solid #ddd6fe; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <div>
+                                <div style="font-size: 12.5px; font-weight: 800; color: #4c1d95;">💼 Consultant Toolbox Add-On</div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Co-branded client deliverables, Read-Only Canvas audit, Scenario Sharing &amp; .zip export (not in trial).</div>
+                            </div>
+                            <span id="consultant-toolbox-active-badge" style="display: none; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;">✓ Active</span>
+                            <a id="subscribe-toolbox-link" data-base-href="https://buy.stripe.com/cNieV69tkafFacp4TV8g008" data-annual-href="https://buy.stripe.com/eVqdR234W2Ndbgteuv8g009" href="https://buy.stripe.com/cNieV69tkafFacp4TV8g008" target="_blank" style="padding: 7px 12px; background: #7c3aed; color: #ffffff; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 700; white-space: nowrap;">
+                                <span id="dash-price-toolbox">Add (+$149/mo) &rarr;</span>
                             </a>
                         </div>
                     </div>
@@ -612,7 +631,7 @@
 
                 <div class="download-box">
                     <div class="download-title">📥 Foresight Studio Desktop App</div>
-                    <div class="download-meta">Version 1.3.75 (Production Release)</div>
+                    <div class="download-meta">Version 1.3.76 (Production Release)</div>
                     <div style="display: flex; gap: 10px; margin-top: 14px; margin-bottom: 8px;">
                         <button id="download-mac-btn" onclick="triggerDownload('mac')" class="btn btn-primary" style="flex: 1; padding: 12px 10px; font-weight: 600;">
                             🍏 Download for Mac (.dmg)
@@ -864,17 +883,51 @@
             }
         }
 
+        let dashboardBillingInterval = 'monthly';
+        let lastDecoratedRef = '';
+        let lastDecoratedEmail = '';
+
+        function setDashboardBillingInterval(interval) {
+            dashboardBillingInterval = (interval === 'annual') ? 'annual' : 'monthly';
+            const isAnnual = dashboardBillingInterval === 'annual';
+            const btnM = document.getElementById('dash-bill-monthly');
+            const btnA = document.getElementById('dash-bill-annual');
+            if (btnM) {
+                btnM.style.background = isAnnual ? 'transparent' : '#0f172a';
+                btnM.style.color = isAnnual ? '#475569' : '#ffffff';
+            }
+            if (btnA) {
+                btnA.style.background = isAnnual ? '#0f172a' : 'transparent';
+                btnA.style.color = isAnnual ? '#ffffff' : '#475569';
+            }
+            const pA = document.getElementById('dash-price-analyst');
+            const pP = document.getElementById('dash-price-pro');
+            const pL = document.getElementById('dash-price-lab');
+            const pT = document.getElementById('dash-price-toolbox');
+            if (pA) pA.innerHTML = isAnnual ? '$799 / yr &rarr;' : '$79.99 / mo &rarr;';
+            if (pP) pP.innerHTML = isAnnual ? '$999 / yr &rarr;' : '$99.99 / mo &rarr;';
+            if (pL) pL.innerHTML = isAnnual ? '$2,999 / yr &rarr;' : '$299.99 / mo &rarr;';
+            if (pT) pT.innerHTML = isAnnual ? 'Add (+$1,490/yr) &rarr;' : 'Add (+$149/mo) &rarr;';
+            decorateDashboardCheckoutLinks(lastDecoratedRef, lastDecoratedEmail);
+        }
+
         function decorateDashboardCheckoutLinks(referrerCode, userEmail) {
-            const ref = referrerCode || getStoredReferrer();
-            ['subscribe-analyst-link', 'subscribe-pro-link', 'subscribe-lab-link'].forEach(id => {
+            lastDecoratedRef = referrerCode || lastDecoratedRef || '';
+            lastDecoratedEmail = userEmail || lastDecoratedEmail || '';
+            const ref = lastDecoratedRef || getStoredReferrer();
+            const isAnnual = dashboardBillingInterval === 'annual';
+            ['subscribe-analyst-link', 'subscribe-pro-link', 'subscribe-lab-link', 'subscribe-toolbox-link'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                const base = el.getAttribute('data-base-href') || el.getAttribute('href');
+                const base = (isAnnual && el.getAttribute('data-annual-href'))
+                    ? el.getAttribute('data-annual-href')
+                    : (el.getAttribute('data-base-href') || el.getAttribute('href'));
                 const qp = new URLSearchParams();
                 if (ref) qp.set('client_reference_id', ref);
-                if (userEmail) qp.set('prefilled_email', userEmail);
+                if (lastDecoratedEmail) qp.set('prefilled_email', lastDecoratedEmail);
                 const qs = qp.toString();
-                el.setAttribute('href', qs ? `${base}?${qs}` : base);
+                const sep = base.includes('?') ? '&' : '?';
+                el.setAttribute('href', qs ? `${base}${sep}${qs}` : base);
             });
         }
 
@@ -1418,6 +1471,12 @@
                     if (data.referrerCode) {
                         decorateDashboardCheckoutLinks(data.referrerCode, session.user ? session.user.email : null);
                     }
+
+                    const ctActiveBadge = document.getElementById('consultant-toolbox-active-badge');
+                    const ctSubLink = document.getElementById('subscribe-toolbox-link');
+                    const hasCt = Boolean(data.has_consultant_toolbox || data.hasConsultantToolbox);
+                    if (ctActiveBadge) ctActiveBadge.style.display = hasCt ? 'inline-block' : 'none';
+                    if (ctSubLink) ctSubLink.style.display = hasCt ? 'none' : 'inline-block';
 
                     const adminCard = document.getElementById('reseller-admin-card');
                     const dashContainer = document.querySelector('.dashboard-container');

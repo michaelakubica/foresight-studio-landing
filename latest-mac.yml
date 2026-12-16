@@ -1,8 +1,8 @@
-version: 1.3.77
+version: 1.3.78
 files:
-  - url: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.77-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261215%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261215T184241Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=05e6de8c86c1d429770187dcbdca2714f6cbba119824be68d187d91fcb16f7d3
-    sha512: CeWb0+ZYj0lwjioyf0rgN18BKicxaJAsAMU4W8ob5tLyj50cL04mrcOMsEnkTn7q0YgVJlXz9ETiDpxKdxTKtQ==
-    size: 104109100
-path: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.77-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261215%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261215T184241Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=05e6de8c86c1d429770187dcbdca2714f6cbba119824be68d187d91fcb16f7d3
-sha512: CeWb0+ZYj0lwjioyf0rgN18BKicxaJAsAMU4W8ob5tLyj50cL04mrcOMsEnkTn7q0YgVJlXz9ETiDpxKdxTKtQ==
-releaseDate: '2026-12-15T18:42:23.714Z'
+  - url: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.78-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261216%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261216T191940Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=c330ed167622e2dd5c23005b49d1df12c4d7a0059d2ed8fa88c6e9d0b26d0cee
+    sha512: cLqNu5Q+sHl+cj0STsvggcMuWJ3prZTuGDlnAZHB0FJj6Cg4F6/dfqegxIAUKkjXQjHBMks9gbVJvb/r7psBrQ==
+    size: 104111742
+path: https://1756f20467c110e4543d7b477700ada0.r2.cloudflarestorage.com/foresight-studio-installers/Foresight%20Studio-1.3.78-arm64.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b0ca84d35b706879e9857a88e73ac1b2%2F20261216%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261216T191940Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=c330ed167622e2dd5c23005b49d1df12c4d7a0059d2ed8fa88c6e9d0b26d0cee
+sha512: cLqNu5Q+sHl+cj0STsvggcMuWJ3prZTuGDlnAZHB0FJj6Cg4F6/dfqegxIAUKkjXQjHBMks9gbVJvb/r7psBrQ==
+releaseDate: '2026-12-16T19:19:09.001Z'
